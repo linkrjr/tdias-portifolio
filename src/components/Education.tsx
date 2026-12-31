@@ -12,8 +12,10 @@ export function Education({ content }: { content: Content }) {
       <ol className="edu">
         {sortNewestFirst(content.education).map((e, i) => (
           <li key={i}>
-            <Txt as="h3" className="h3" text={e.institution} />
-            <Txt as="p" className="c" text={e.course} />
+            <div>
+              <Txt as="h3" className="h3" text={e.institution} />
+              <Txt as="p" className="c" text={e.course} />
+            </div>
             <p className="dt p">
               {formatDate(e.start, months)}
               {e.end && ` – ${formatDate(e.end, months)}`}
