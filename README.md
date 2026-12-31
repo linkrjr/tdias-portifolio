@@ -24,7 +24,7 @@ Create a Pages project from the Git repository and set:
 | Build command | `bun run build` |
 | Build output directory | `dist` |
 
-The build writes static files only (HTML, JS, CSS, fonts, the résumé PDF and images). `bun run build` runs the client build, an SSR build and a prerender step, so `dist/index.html` already contains the Portuguese page and visitors without JavaScript can read it. Cloudflare Pages needs no server and no environment variables. If the Pages build image has no Bun, set the environment variable `BUN_VERSION` (for example `1.4`) in the project settings.
+The build writes static files only (HTML, JS, CSS, fonts, the résumé PDF and images). `bun run build` runs the client build, an SSR build and a prerender step, so `dist/index.html` already contains the Portuguese page and visitors without JavaScript can read it. Cloudflare Pages needs no server and no environment variables. If the Pages build image has no Bun, set the environment variable `BUN_VERSION` in the project settings.
 
 ## Edit the content
 
@@ -37,7 +37,7 @@ Everything visible is in `src/content.ts`. Edit it and redeploy; the layout does
 - Leave a list empty (`education: []`, `experience: []`, `skills: []`) or remove the summary to hide that section; its nav link and number disappear too.
 - An item can omit optional fields (`location`, `bullets`, `level`) and it renders without them.
 - Buttons, nav labels, headings, aria labels and the footer line are in `labels`.
-- SEO fields (title, description, share image, favicon, site address) are in `seo`. The shipped static HTML carries the Portuguese values; switching language in the browser updates the title and description. Set `seo.siteUrl` to the public address (for example `https://tiagodias.pages.dev`) so `og:image` and `og:url` are absolute.
+- SEO fields (title, description, share image, favicon, site address) are in `seo`. The shipped static HTML carries the Portuguese values; switching language on the page updates the title and description. Set `seo.siteUrl` to the public address (for example `https://tiagodias.pages.dev`) so `og:image` and `twitter:image` are absolute (and `og:url` is added).
 
 ## Replace the résumé PDF
 
