@@ -1,9 +1,9 @@
 import { setLanguage, useI18n } from '../i18n'
 import type { Labels, Lang } from '../types'
 
-const LANGS: { lang: Lang; label: string; htmlLang: string }[] = [
-  { lang: 'pt', label: 'PT', htmlLang: 'pt-BR' },
-  { lang: 'en', label: 'EN', htmlLang: 'en' },
+const LANGS: { lang: Lang; htmlLang: string }[] = [
+  { lang: 'pt', htmlLang: 'pt-BR' },
+  { lang: 'en', htmlLang: 'en' },
 ]
 
 export function LanguageSwitcher({ labels }: { labels: Labels }) {
@@ -18,7 +18,7 @@ export function LanguageSwitcher({ labels }: { labels: Labels }) {
           aria-pressed={lang === l.lang}
           onClick={() => setLanguage(l.lang)}
         >
-          {l.label}
+          {labels.languageNames[l.lang]}
         </button>
       ))}
     </div>

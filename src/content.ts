@@ -297,6 +297,7 @@ export const content: Content = {
     openMenu: { pt: 'Abrir menu', en: 'Open menu' },
     closeMenu: { pt: 'Fechar menu', en: 'Close menu' },
     languageGroup: { pt: 'Idioma', en: 'Language' },
+    languageNames: { pt: 'PT', en: 'EN' },
     switchToDark: { pt: 'Mudar para o tema escuro', en: 'Switch to dark theme' },
     switchToLight: { pt: 'Mudar para o tema claro', en: 'Switch to light theme' },
     contactButton: { pt: 'Contato', en: 'Contact' },

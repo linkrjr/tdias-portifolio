@@ -49,6 +49,8 @@ export interface Labels {
   openMenu: Text
   closeMenu: Text
   languageGroup: Text
+  /** Text of the two switcher buttons; the same in both page languages. */
+  languageNames: { pt: string; en: string }
   switchToDark: Text
   switchToLight: Text
   contactButton: Text
