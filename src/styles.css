@@ -9,21 +9,21 @@
   --muted: #46585f;
   --accent: #0a6b5e;
   --on-accent: #ffffff;
-  --amber: #f2b632;
-  --on-amber: #12212a;
+  --signal: #c81e1e;
+  --on-signal: #ffffff;
   --control: #5a6d74;
   --focus: #12212a;
   --line: #cbd4ce;
   --rail: #9baea5;
   --hard: #12212a;
   --av-bg: #12212a;
-  --av-fg: #f2b632;
-  --av-shadow: #f2b632;
+  --av-fg: #ffffff;
+  --av-shadow: #c81e1e;
   --inv-bg: #12212a;
   --inv-ink: #f2f4f1;
   --inv-muted: #b4c4ca;
-  --inv-focus: #f2b632;
-  --inv-under: #f2b632;
+  --inv-focus: #ff4d4d;
+  --inv-under: #ff4d4d;
   --scrim: rgba(6, 14, 18, 0.55);
   color-scheme: light;
 }
@@ -37,15 +37,15 @@
   --muted: #a3b5bc;
   --accent: #4fd1b5;
   --on-accent: #062018;
-  --amber: #f2b632;
-  --on-amber: #12212a;
+  --signal: #ff4d4d;
+  --on-signal: #0c171c;
   --control: #7893a0;
-  --focus: #f2b632;
+  --focus: #ff4d4d;
   --line: #26404a;
   --rail: #3e5c68;
-  --hard: #f2b632;
-  --av-bg: #f2b632;
-  --av-fg: #12212a;
+  --hard: #ff4d4d;
+  --av-bg: #ff4d4d;
+  --av-fg: #0c171c;
   --av-shadow: #4fd1b5;
   --inv-bg: #e8efec;
   --inv-ink: #0c171c;
@@ -66,15 +66,15 @@
     --muted: #a3b5bc;
     --accent: #4fd1b5;
     --on-accent: #062018;
-    --amber: #f2b632;
-    --on-amber: #12212a;
+    --signal: #ff4d4d;
+    --on-signal: #0c171c;
     --control: #7893a0;
-    --focus: #f2b632;
+    --focus: #ff4d4d;
     --line: #26404a;
     --rail: #3e5c68;
-    --hard: #f2b632;
-    --av-bg: #f2b632;
-    --av-fg: #12212a;
+    --hard: #ff4d4d;
+    --av-bg: #ff4d4d;
+    --av-fg: #0c171c;
     --av-shadow: #4fd1b5;
     --inv-bg: #e8efec;
     --inv-ink: #0c171c;
@@ -162,8 +162,8 @@ img {
   left: 16px;
   top: 10px;
   z-index: 30;
-  background: var(--amber);
-  color: var(--on-amber);
+  background: var(--signal);
+  color: var(--on-signal);
   padding: 12px 18px;
   border-radius: 10px;
   font-weight: 600;
@@ -175,8 +175,6 @@ img {
 
 .skip:focus {
   transform: none;
-  outline: 3px solid var(--on-amber);
-  outline-offset: 2px;
 }
 
 /* ---------- header ---------- */
@@ -496,7 +494,7 @@ main {
   content: '';
   height: 2px;
   width: 36px;
-  background: var(--amber);
+  background: var(--signal);
 }
 
 .h2 {
@@ -716,9 +714,9 @@ main {
 }
 
 .tl > li.cur::after {
-  background: var(--amber);
-  border-color: var(--amber);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 30%, transparent);
+  background: var(--signal);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 30%, transparent);
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -946,7 +944,7 @@ main {
 
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 10px color-mix(in srgb, var(--amber) 12%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--signal) 12%, transparent);
   }
 }
 
