@@ -276,7 +276,7 @@ export const content: Content = {
 
   seo: {
     // Public address of the deployed site, e.g. 'https://tiagodias.pages.dev'. Makes og:image absolute.
-    siteUrl: '',
+    siteUrl: 'https://linkrjr.github.io/tdias-portifolio',
     title: {
       pt: 'Tiago Dias | Especialista Comercial B2B',
       en: 'Tiago Dias | B2B Sales Specialist',

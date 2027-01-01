@@ -35,6 +35,12 @@ describe('renderHead (AC20)', () => {
     expect(h).toContain('<meta property="og:url" content="https://example.com/">')
   })
 
+  it('puts the favicon and share image under the base path when served from a sub-path', () => {
+    const h = renderHead(content, '/tdias-portifolio/')
+    expect(h).toContain('<link rel="icon" href="/tdias-portifolio/favicon.svg" type="image/svg+xml">')
+    expect(h).toContain('<meta property="og:image" content="/tdias-portifolio/og-image.png">')
+  })
+
   it('has no og:url without a site address', () => {
     expect(head).not.toContain('og:url')
   })

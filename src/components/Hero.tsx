@@ -1,3 +1,4 @@
+import { withBase } from '../format'
 import { pick, useI18n } from '../i18n'
 import type { Content } from '../types'
 import { DownloadIcon, PinIcon } from './icons'
@@ -13,7 +14,7 @@ export function Hero({ content, showContact }: { content: Content; showContact: 
         <div className="av rise">
           {content.photo ? (
             <div className="avatar">
-              <img src={content.photo} alt={content.name} />
+              <img src={withBase(content.photo, import.meta.env.BASE_URL)} alt={content.name} />
             </div>
           ) : (
             <div className="avatar" role="img" aria-label={content.name}>
@@ -38,7 +39,7 @@ export function Hero({ content, showContact }: { content: Content; showContact: 
                 </a>
               )}
               {resume && (
-                <a className="btn" href={resume.value} download>
+                <a className="btn" href={withBase(resume.value, import.meta.env.BASE_URL)} download>
                   <DownloadIcon />
                   <Txt text={labels.downloadResume} />
                 </a>

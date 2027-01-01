@@ -1,3 +1,4 @@
+import { withBase } from '../format'
 import { pick, useI18n } from '../i18n'
 import type { Content } from '../types'
 import { DownloadIcon, ExternalIcon } from './icons'
@@ -33,7 +34,7 @@ export function Contact({ content }: { content: Content }) {
         )}
         {resume && (
           <div>
-            <a className="btn inv" href={resume.value} download>
+            <a className="btn inv" href={withBase(resume.value, import.meta.env.BASE_URL)} download>
               <DownloadIcon />
               <Txt text={labels.downloadResume} />
             </a>
