@@ -14,6 +14,22 @@ bun run build      # static site in dist/
 bun run preview    # serve dist/ locally
 ```
 
+## Deploy on GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site with Bun and publishes `dist/` on every push to `main` (or by hand from the Actions tab).
+
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`. The site goes live at `https://<owner>.github.io/<repo>/`.
+3. Set `seo.siteUrl` in `src/content.ts` to that address, sub-path included (for example `https://linkrjr.github.io/tdias-portifolio`).
+
+Because the site is served under `/<repo>/`, the workflow builds with `BASE_PATH=/<repo>/`. Root paths in `src/content.ts` (`/tiago-dias-resume.pdf`, `/photo.jpg`, `/og-image.png`, `/favicon.svg`) get that prefix automatically, so keep writing them starting with `/`. To try the sub-path build locally: `BASE_PATH=/tdias-portifolio/ bun run build && bun run preview`.
+
+### Moving to a custom domain
+
+1. Add `public/CNAME` containing the domain (for example `tiagodias.com.br`) and configure DNS as described in GitHub's Pages custom-domain docs.
+2. In **Settings → Secrets and variables → Actions → Variables**, add `BASE_PATH` with the value `/`.
+3. Enter the domain in **Settings → Pages → Custom domain**, enable **Enforce HTTPS**, and set `seo.siteUrl` to `https://<domain>`.
+
 ## Deploy on Cloudflare Pages
 
 Create a Pages project from the Git repository and set:
@@ -37,7 +53,7 @@ Everything visible is in `src/content.ts`. Edit it and redeploy; the layout does
 - Leave a list empty (`education: []`, `experience: []`, `skills: []`) or remove the summary to hide that section; its nav link and number disappear too.
 - An item can omit optional fields (`location`, `bullets`, `level`) and it renders without them.
 - Buttons, nav labels, headings, aria labels and the footer line are in `labels`.
-- SEO fields (title, description, share image, favicon, site address) are in `seo`. The shipped static HTML carries the Portuguese values; switching language on the page updates the title and description. Set `seo.siteUrl` to the public address (for example `https://tiagodias.pages.dev`) so `og:image` and `twitter:image` are absolute (and `og:url` is added).
+- SEO fields (title, description, share image, favicon, site address) are in `seo`. The shipped static HTML carries the Portuguese values; switching language on the page updates the title and description. Set `seo.siteUrl` to the public address (for example `https://tiagodias.pages.dev`, or `https://linkrjr.github.io/tdias-portifolio` on GitHub Pages) so `og:image` and `twitter:image` are absolute (and `og:url` is added).
 
 ## Replace the résumé PDF
 

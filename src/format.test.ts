@@ -1,4 +1,4 @@
-import { formatDate, sortNewestFirst } from './format'
+import { formatDate, sortNewestFirst, withBase } from './format'
 
 const pt = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 const en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -31,5 +31,18 @@ describe('sortNewestFirst', () => {
       '2012-7',
     ])
     expect(items[0].start.year).toBe(2012)
+  })
+})
+
+describe('withBase', () => {
+  it('prefixes root paths with the base path', () => {
+    expect(withBase('/cv.pdf', '/')).toBe('/cv.pdf')
+    expect(withBase('/cv.pdf', '/tdias-portifolio/')).toBe('/tdias-portifolio/cv.pdf')
+  })
+
+  it('leaves full URLs, protocol-relative URLs and empty strings alone', () => {
+    expect(withBase('https://x.com/a.png', '/repo/')).toBe('https://x.com/a.png')
+    expect(withBase('//cdn.x.com/a.png', '/repo/')).toBe('//cdn.x.com/a.png')
+    expect(withBase('', '/repo/')).toBe('')
   })
 })
